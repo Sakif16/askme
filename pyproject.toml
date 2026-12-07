@@ -1,0 +1,20 @@
+[project]
+name = "basicrag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Sakib", email = "122315943+Sakif16@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.4.6",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+basicrag = "basicrag:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
