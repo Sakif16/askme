@@ -1,6 +1,6 @@
 import requests
 import numpy as np
-import pathlib as Path
+from pathlib import Path
 
 OLLAMA = "http://localhost:11434"
 EMBED_MODEL = "nomic-embed-text"
@@ -16,3 +16,10 @@ def ask_llm(prompt):
         "messages": [{"role": "user", "content": prompt}],
     })
     return req.json()["message"]["content"]
+
+chunks = []
+for file in Path('docs').glob("*.md"):
+    chunks += [p.strip() for p in file.read_text(encoding='utf-8').split('\n\n') if p.strip()]
+
+chunk_vectors = embed(chunks)
+print(f'Indexed {len(chunks)} chunks\n')
