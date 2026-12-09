@@ -23,3 +23,21 @@ for file in Path('docs').glob("*.md"):
 
 chunk_vectors = embed(chunks)
 print(f'Indexed {len(chunks)} chunks\n')
+
+
+def retrieve(question, k=3):
+    q = embed([question])[0]
+    scores = chunk_vectors @ q / (np.linalg.norm(chunk_vectors, axis=1)*np.linalg.norm(q))
+    return [chunks[i] for i in np.argsort(scores)[::-1][:k]]
+
+while True:
+    question = input("Ask away: ")
+    context = "\n\n".join(retrieve(question))
+    prompt = f"""Answer the question using ONLY the context below. If the answer is not in the context, say "I don't know".
+
+context:
+{context}
+
+Question: {question}"""
+    print('\n' + ask_llm(prompt) + "\n")
+    
